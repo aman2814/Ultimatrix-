@@ -1,7 +1,7 @@
 import { renderToString } from 'react-dom/server';
 import App from './App';
 import { renderRouteHeadTags, resolveMetadataForPath } from './seo/routeMeta';
-import { getSiteBaseUrl } from './seo/siteUrl';
+import { getSiteBaseUrl, normalizeCanonicalPath } from './seo/siteUrl';
 import { buildSitemapEntries } from './seo/sitemap';
 
 export interface PrerenderRouteTarget {
@@ -21,9 +21,9 @@ export function getPrerenderRoutes(baseUrl = getSiteBaseUrl()): PrerenderRouteTa
   const entries = buildSitemapEntries(baseUrl);
   return entries.map((entry) => {
     const parsed = new URL(entry.url);
-    const cleanPath = parsed.pathname === '/' ? '/' : parsed.pathname.replace(/\/+$/, '');
+    const cleanPath = normalizeCanonicalPath(parsed.pathname);
     const outputRelativePath =
-      cleanPath === '/' ? 'index.html' : `${cleanPath.replace(/^\/+/, '')}/index.html`;
+      cleanPath === '/' ? 'index.html' : `${cleanPath.replace(/^\/+|\/+$/g, '')}/index.html`;
 
     return {
       routePath: cleanPath,

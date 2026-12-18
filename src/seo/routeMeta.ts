@@ -41,6 +41,7 @@ export interface ResolvedRouteMeta {
   title: string;
   description: string;
   keywords: string;
+  noindex: boolean;
   alternates: HreflangTarget[];
   jsonLdGraph: Record<string, unknown>[];
 }
@@ -53,10 +54,11 @@ const INFO_LABEL_KEYS: Record<InfoPageSlug, UiKey> = {
 };
 
 export function localizePathForHreflang(basePath: string, lang: Lang): string {
+  const cleanBase = basePath === '/' ? '/' : `/${basePath.replace(/^\/+|\/+$/g, '')}/`;
   if (!showDefaultLang && lang === defaultLang) {
-    return basePath;
+    return cleanBase;
   }
-  return basePath === '/' ? `/${lang}` : `/${lang}${basePath}`;
+  return cleanBase === '/' ? `/${lang}/` : `/${lang}${cleanBase}`;
 }
 
 export function buildRouteAlternates(
@@ -78,11 +80,13 @@ export function resolveRouteMetadata({
   canonicalPath,
   calculator,
   pageMeta,
+  noindex = false,
   origin = getSiteBaseUrl(),
 }: {
   canonicalPath: string;
   calculator?: CalculatorDefinition;
   pageMeta?: SeoPageMeta;
+  noindex?: boolean;
   origin?: string;
 }): ResolvedRouteMeta {
   const lang = getLangFromPathname(canonicalPath);
@@ -92,21 +96,27 @@ export function resolveRouteMetadata({
   const hreflangCode = getHreflang(lang);
   const dir: 'ltr' | 'rtl' = isRtlLang(lang) ? 'rtl' : 'ltr';
 
-  const title = calculator
+  const title = noindex
+    ? `${t('shell.notFoundTitle')} – Ultimatrix Calculator`
+    : calculator
     ? calculator.metaTitle
     : pageMeta
     ? pageMeta.title
     : t('hub.metaTitle');
-  const description = calculator
+  const description = noindex
+    ? t('shell.notFoundDesc')
+    : calculator
     ? calculator.metaDescription
     : pageMeta
     ? pageMeta.description
     : t('hub.metaDescription');
-  const keywords = calculator ? calculator.keywords.join(', ') : '';
+  const keywords = !noindex && calculator ? calculator.keywords.join(', ') : '';
 
-  const alternates = buildRouteAlternates(basePath, origin);
+  const alternates = noindex ? [] : buildRouteAlternates(basePath, origin);
 
-  const jsonLdGraph: Record<string, unknown>[] = calculator
+  const jsonLdGraph: Record<string, unknown>[] = noindex
+    ? []
+    : calculator
     ? [
         {
           '@context': 'https://schema.org',
@@ -240,6 +250,7 @@ export function resolveRouteMetadata({
     title,
     description,
     keywords,
+    noindex,
     alternates,
     jsonLdGraph,
   };
@@ -252,6 +263,13 @@ export function resolveMetadataForPath(
   const lang = getLangFromPathname(pathname);
   const basePath = stripLangPrefix(pathname);
   const t = useTranslations(lang);
+
+  if (basePath === '/') {
+    return resolveRouteMetadata({
+      canonicalPath: pathname,
+      origin,
+    });
+  }
 
   if (isInfoPageSlug(basePath)) {
     const page = getInfoPageContent(basePath, lang);
@@ -280,6 +298,7 @@ export function resolveMetadataForPath(
 
   return resolveRouteMetadata({
     canonicalPath: pathname,
+    noindex: true,
     origin,
   });
 }
@@ -300,6 +319,14 @@ function escapeAttr(value: string): string {
 }
 
 export function renderRouteHeadTags(meta: ResolvedRouteMeta): string {
+  if (meta.noindex) {
+    return [
+      `    <title>${escapeHtml(meta.title)}</title>`,
+      `    <meta name="robots" content="noindex, nofollow" />`,
+      `    <meta name="description" content="${escapeAttr(meta.description)}" />`,
+    ].join('\n');
+  }
+
   const hreflangLinks = meta.alternates
     .map(
       (alt) =>

@@ -26,10 +26,11 @@ function escapeXml(value: string): string {
 }
 
 function localizedSlug(baseSlug: string, lang: Lang): string {
+  const normalizedBase = baseSlug === '/' ? '/' : `${baseSlug.replace(/\/+$/, '')}/`;
   if (!showDefaultLang && lang === defaultLang) {
-    return baseSlug;
+    return normalizedBase;
   }
-  return baseSlug === '/' ? `/${lang}` : `/${lang}${baseSlug}`;
+  return normalizedBase === '/' ? `/${lang}/` : `/${lang}${normalizedBase}`;
 }
 
 function buildAlternates(baseSlug: string, baseUrl: string): SitemapAlternate[] {

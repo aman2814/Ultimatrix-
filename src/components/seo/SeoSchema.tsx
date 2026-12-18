@@ -13,6 +13,7 @@ interface SeoSchemaProps {
   calculator?: CalculatorDefinition;
   pageMeta?: SeoPageMeta;
   canonicalPath: string;
+  noindex?: boolean;
 }
 
 function upsertMetaTag(attr: 'name' | 'property', key: string, content: string) {
@@ -40,6 +41,14 @@ function upsertCanonical(href: string) {
     document.head.appendChild(el);
   }
   el.setAttribute('href', href);
+}
+
+function removeCanonicalAndAlternates() {
+  document.head.querySelector('link[rel="canonical"]')?.remove();
+  document.head
+    .querySelectorAll('link[rel="alternate"][hreflang]')
+    .forEach((node) => node.remove());
+  document.head.querySelector('#ultimatrix-jsonld')?.remove();
 }
 
 function syncHreflangTags(targets: HreflangTarget[]) {
@@ -77,12 +86,18 @@ function upsertJsonLd(graph: Record<string, unknown>[]) {
   scriptEl.textContent = JSON.stringify(graph);
 }
 
-export function SeoSchema({ calculator, pageMeta, canonicalPath }: SeoSchemaProps) {
+export function SeoSchema({
+  calculator,
+  pageMeta,
+  canonicalPath,
+  noindex = false,
+}: SeoSchemaProps) {
   const origin = getSiteBaseUrl();
   const meta = resolveRouteMetadata({
     canonicalPath,
     calculator,
     pageMeta,
+    noindex,
     origin,
   });
 
@@ -90,8 +105,16 @@ export function SeoSchema({ calculator, pageMeta, canonicalPath }: SeoSchemaProp
     document.documentElement.lang = meta.hreflangCode;
     document.documentElement.dir = meta.dir;
     document.title = meta.title;
-    upsertMetaTag('name', 'robots', 'index, follow');
     upsertMetaTag('name', 'description', meta.description);
+
+    if (meta.noindex) {
+      upsertMetaTag('name', 'robots', 'noindex, nofollow');
+      removeMetaTag('name', 'keywords');
+      removeCanonicalAndAlternates();
+      return;
+    }
+
+    upsertMetaTag('name', 'robots', 'index, follow');
     if (meta.keywords) {
       upsertMetaTag('name', 'keywords', meta.keywords);
     } else {

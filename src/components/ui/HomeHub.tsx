@@ -110,7 +110,7 @@ export function HomeHub() {
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <LanguageSwitcher />
             <Link
-              href="/scientific-calculator"
+              href="/scientific-calculator/"
               className="inline-flex min-h-[44px] sm:min-h-0 items-center rounded-lg bg-[#16a34a] px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-[#15803d] whitespace-nowrap shrink-0 max-[400px]:max-w-[112px] max-[400px]:truncate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16a34a]"
             >
               {t('nav.scientific')}
@@ -252,25 +252,25 @@ export function HomeHub() {
                 className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm font-medium"
               >
                 <Link
-                  href="/about"
+                  href="/about/"
                   className="inline-flex min-h-[44px] md:min-h-0 items-center text-slate-800 hover:text-[#15803d] transition-colors whitespace-nowrap"
                 >
                   {t('nav.about')}
                 </Link>
                 <Link
-                  href="/privacy-policy"
+                  href="/privacy-policy/"
                   className="inline-flex min-h-[44px] md:min-h-0 items-center text-slate-800 hover:text-[#15803d] transition-colors whitespace-nowrap"
                 >
                   {t('nav.privacy')}
                 </Link>
                 <Link
-                  href="/terms-and-conditions"
+                  href="/terms-and-conditions/"
                   className="inline-flex min-h-[44px] md:min-h-0 items-center text-slate-800 hover:text-[#15803d] transition-colors whitespace-nowrap"
                 >
                   {t('nav.terms')}
                 </Link>
                 <Link
-                  href="/contact"
+                  href="/contact/"
                   className="inline-flex min-h-[44px] md:min-h-0 items-center text-slate-800 hover:text-[#15803d] transition-colors whitespace-nowrap"
                 >
                   {t('nav.contact')}
@@ -285,37 +285,37 @@ export function HomeHub() {
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
               <Link
-                href="/bmi-calculator"
+                href="/bmi-calculator/"
                 className="inline-flex min-h-[44px] md:min-h-0 items-center hover:text-slate-900 transition-colors"
               >
                 BMI
               </Link>
               <Link
-                href="/emi-calculator"
+                href="/emi-calculator/"
                 className="inline-flex min-h-[44px] md:min-h-0 items-center hover:text-slate-900 transition-colors"
               >
                 EMI
               </Link>
               <Link
-                href="/sip-calculator"
+                href="/sip-calculator/"
                 className="inline-flex min-h-[44px] md:min-h-0 items-center hover:text-slate-900 transition-colors"
               >
                 SIP
               </Link>
               <Link
-                href="/gst-calculator"
+                href="/gst-calculator/"
                 className="inline-flex min-h-[44px] md:min-h-0 items-center hover:text-slate-900 transition-colors"
               >
                 GST
               </Link>
               <Link
-                href="/compound-interest-calculator"
+                href="/compound-interest-calculator/"
                 className="inline-flex min-h-[44px] md:min-h-0 items-center hover:text-slate-900 transition-colors"
               >
-                복리계산기
+                {lang === 'ko' ? '복리계산기' : 'Compound'}
               </Link>
               <Link
-                href="/scientific-calculator"
+                href="/scientific-calculator/"
                 className="inline-flex min-h-[44px] md:min-h-0 items-center hover:text-slate-900 transition-colors"
               >
                 {t('nav.scientific')}

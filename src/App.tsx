@@ -3,6 +3,7 @@ import { isInfoPageSlug } from './data/infoPages';
 import { getLocalizedCalculator } from './i18n/calculators';
 import { useTranslations } from './i18n/utils';
 import { RouterProvider, useRoute, Link } from './components/ui/Router';
+import { SeoSchema } from './components/seo/SeoSchema';
 import { HomeHub } from './components/ui/HomeHub';
 import { InfoPageView } from './components/ui/InfoPageView';
 import { CalculatorShell } from './components/ui/CalculatorShell';
@@ -94,7 +95,7 @@ function renderCalculatorWidget(slug: string) {
 }
 
 function ActiveView() {
-  const { basePath, lang } = useRoute();
+  const { pathname, basePath, lang } = useRoute();
   const t = useTranslations(lang);
 
   if (basePath === '/') {
@@ -117,6 +118,7 @@ function ActiveView() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-white px-4 text-center text-slate-900">
+      <SeoSchema canonicalPath={pathname} noindex />
       <h1 className="font-display text-3xl font-bold text-slate-900">{t('shell.notFoundTitle')}</h1>
       <p className="mt-2 max-w-md text-sm text-slate-600">{t('shell.notFoundDesc')}</p>
       <Link

@@ -1,8 +1,16 @@
 import { CalculatorDefinition, CalculatorFaq } from '../data/calculators';
+import {
+  KO_COMPOUND_INTEREST_EXTRAS,
+  LOCALIZED_FAQ_QUESTIONS,
+  LOCALE_PROSE,
+  localizeVariantLabel,
+} from './calculatorLocaleExtras';
 import { Lang } from './ui';
+import { useTranslations } from './utils';
 
 export interface LocalizedCalculatorCopy {
   name: string;
+  shortName?: string;
   h1: string;
   metaTitle: string;
   metaDescription: string;
@@ -11,6 +19,14 @@ export interface LocalizedCalculatorCopy {
   directAnswer?: string;
   faqQuestion?: string;
   preserveBaseFaqs?: boolean;
+  formulaTitle?: string;
+  formulaExpression?: string;
+  formulaNotes?: string;
+  workedExample?: string;
+  tableTitle?: string;
+  tableHeaders?: string[];
+  tableRows?: string[][];
+  faqs?: CalculatorFaq[];
 }
 
 type NonEnglishLang = Exclude<Lang, 'en'>;
@@ -252,13 +268,13 @@ const LOCALIZED_CALCULATORS: Record<NonEnglishLang, Record<string, LocalizedCalc
       keywords: ['calculadora iva', 'calculadora gst', 'desglosar iva online'],
     },
     '/compound-interest-calculator': {
-      name: 'Calculadora de Interés Compuesto (복리계산기)',
+      name: 'Calculadora de Interés Compuesto',
       h1: 'Calculadora de Interés Compuesto Diaria, Mensual y Anual',
       metaTitle: 'Calculadora de Interés Compuesto – Simulador Mensual y Anual | Ultimatrix',
       metaDescription:
         'Calcula el crecimiento con interés compuesto diario, mensual, trimestral o anual con aportaciones mensuales y tabla por año.',
       tagline: 'Simula capital inicial, aportes mensuales, frecuencia de capitalización y tabla anual.',
-      keywords: ['calculadora interes compuesto', 'interes compuesto mensual', '복리계산기'],
+      keywords: ['calculadora interes compuesto', 'interes compuesto mensual', 'simulador interes compuesto'],
       faqQuestion: '¿Cómo funciona la fórmula del interés compuesto mensual y diario?',
     },
   },
@@ -504,7 +520,7 @@ const LOCALIZED_CALCULATORS: Record<NonEnglishLang, Record<string, LocalizedCalc
       metaDescription:
         '初期元本と毎月の積立額、年利、複利周期（日・月・四半期・年）から将来の複利資産と年次推移表を計算します。',
       tagline: '一括投資と毎月積立の複利成長、72の法則、年次推移表を即時表示。',
-      keywords: ['複利計算機', '複利 シミュレーション', '72の法則', '복리계산기'],
+      keywords: ['複利計算機', '複利 シミュレーション', '72の法則'],
       faqQuestion: '複利の計算式と日複利・月複利・年複利の違いは何ですか？',
     },
   },
@@ -750,7 +766,7 @@ const LOCALIZED_CALCULATORS: Record<NonEnglishLang, Record<string, LocalizedCalc
       metaDescription:
         'Calculez la croissance de votre capital avec intérêts composés quotidiens, mensuels ou annuels et versements réguliers.',
       tagline: 'Capital initial, versements mensuels, fréquence et tableau annuel.',
-      keywords: ['calculateur interets composes', 'interet compose mensuel', '복리계산기'],
+      keywords: ['calculateur interets composes', 'interet compose mensuel'],
       faqQuestion: 'Comment calculer les intérêts composés quotidiens, mensuels et annuels ?',
     },
   },
@@ -996,7 +1012,7 @@ const LOCALIZED_CALCULATORS: Record<NonEnglishLang, Record<string, LocalizedCalc
       metaDescription:
         'Berechnen Sie Ihr Endkapital mit Zinseszins bei täglicher, monatlicher oder jährlicher Verzinsung samt Jahrestabelle.',
       tagline: 'Startkapital, monatliche Sparrate, Zinsintervall und Jahresübersicht.',
-      keywords: ['zinseszinsrechner', 'zinseszins berechnen', '72er regel', '복리계산기'],
+      keywords: ['zinseszinsrechner', 'zinseszins berechnen', '72er regel'],
       faqQuestion: 'Wie berechnet man den Zinseszins bei monatlicher oder täglicher Gutschrift?',
     },
   },
@@ -1242,7 +1258,7 @@ const LOCALIZED_CALCULATORS: Record<NonEnglishLang, Record<string, LocalizedCalc
       metaDescription:
         'Simule juros compostos diários, mensais ou anuais com aporte inicial, depósitos mensais e tabela ano a ano.',
       tagline: 'Simulação de capital inicial, aportes mensais e tabela anual de rendimento.',
-      keywords: ['calculadora juros compostos', 'juros compostos mensal', '복리계산기'],
+      keywords: ['calculadora juros compostos', 'juros compostos mensal'],
       faqQuestion: 'Como calcular juros compostos com aportes mensais e capitalização diária?',
     },
   },
@@ -1502,7 +1518,7 @@ const LOCALIZED_CALCULATORS: Record<NonEnglishLang, Record<string, LocalizedCalc
       ],
       directAnswer:
         '이 한국어 복리계산기는 초기 거치금(원금)과 매월 추가 적립금을 입력해 일복리·월복리·분기복리·연복리 기준 최종 만기 수령액을 실시간으로 산출합니다. 한국 금융 기준에 맞춰 세전·일반과세(15.4%)·세금우대(9.5%) 선택과 72의 법칙(원금 2배 소요 기간), 연도별 복리 성장표를 함께 제공합니다.',
-      preserveBaseFaqs: true,
+      ...KO_COMPOUND_INTEREST_EXTRAS,
     },
   },
   it: {
@@ -1747,7 +1763,7 @@ const LOCALIZED_CALCULATORS: Record<NonEnglishLang, Record<string, LocalizedCalc
       metaDescription:
         'Calcola il capitale finale con interesse composto giornaliero, mensile o annuale, versamenti mensili e tabella per anno.',
       tagline: 'Simula capitale iniziale, versamenti periodici e crescita composta annuale.',
-      keywords: ['calcolatore interesse composto', 'interesse composto mensile', '복리계산기'],
+      keywords: ['calcolatore interesse composto', 'interesse composto mensile'],
       faqQuestion: 'Come funziona il calcolo dell’interesse composto mensile e giornaliero?',
     },
   },
@@ -2019,7 +2035,7 @@ const LOCALIZED_CALCULATORS: Record<NonEnglishLang, Record<string, LocalizedCalc
       metaDescription:
         'Hitung hasil bunga majemuk harian, bulanan, kuartalan, atau tahunan dengan setoran rutin bulanan dan tabel pertumbuhan tahunan.',
       tagline: 'Simulasi modal awal, setoran bulanan, frekuensi bunga majemuk, dan tabel tahunan.',
-      keywords: ['kalkulator bunga majemuk', 'bunga majemuk bulanan', '복리계산기'],
+      keywords: ['kalkulator bunga majemuk', 'bunga majemuk bulanan'],
       faqQuestion: 'Bagaimana cara menghitung bunga majemuk harian, bulanan, dan tahunan?',
     },
   },
@@ -2291,7 +2307,7 @@ const LOCALIZED_CALCULATORS: Record<NonEnglishLang, Record<string, LocalizedCalc
       metaDescription:
         'Başlangıç anaparası ve aylık ek yatırımlarla günlük, aylık, üç aylık ve yıllık bileşik faiz getirisini yıllık tabloyla hesaplayın.',
       tagline: 'Anapara, aylık ekleme, bileşik faiz periyodu ve yıllık büyüme tablosu.',
-      keywords: ['bileşik faiz hesaplama', 'günlük bileşik faiz', '72 kuralı', '복리계산기'],
+      keywords: ['bileşik faiz hesaplama', 'günlük bileşik faiz', '72 kuralı'],
       faqQuestion: 'Günlük, aylık ve yıllık bileşik faiz nasıl hesaplanır?',
     },
   },
@@ -2563,7 +2579,7 @@ const LOCALIZED_CALCULATORS: Record<NonEnglishLang, Record<string, LocalizedCalc
       metaDescription:
         'احسب نمو استثماراتك بالفائدة المركبة اليومية أو الشهرية أو السنوية مع الإيداعات الشهرية وجدول العائد السنوي.',
       tagline: 'حساب رأس المال الابتدائي والإيداع الشهري وفترات التركيب وقاعدة 72.',
-      keywords: ['حاسبة الفائدة المركبة', 'حساب الفائدة المركبة', '복리계산기'],
+      keywords: ['حاسبة الفائدة المركبة', 'حساب الفائدة المركبة'],
       faqQuestion: 'كيف يتم حساب الفائدة المركبة اليومية والشهرية والسنوية؟',
     },
   },
@@ -2835,7 +2851,7 @@ const LOCALIZED_CALCULATORS: Record<NonEnglishLang, Record<string, LocalizedCalc
       metaDescription:
         'Oblicz kapitał końcowy z procentem składanym przy kapitalizacji dziennej, miesięcznej, kwartalnej lub rocznej.',
       tagline: 'Kapitał początkowy, dopłaty miesięczne, kapitalizacja i tabela roczna.',
-      keywords: ['kalkulator procentu skladanego', 'procent skladany', '복리계산기'],
+      keywords: ['kalkulator procentu skladanego', 'procent skladany'],
       faqQuestion: 'Jak obliczyć procent składany przy kapitalizacji dziennej i miesięcznej?',
     },
   },
@@ -3107,7 +3123,7 @@ const LOCALIZED_CALCULATORS: Record<NonEnglishLang, Record<string, LocalizedCalc
       metaDescription:
         'Tính số tiền cuối kỳ với lãi kép theo ngày, tháng, quý hoặc năm kèm tiền gửi thêm hàng tháng và bảng chi tiết từng năm.',
       tagline: 'Tính vốn gốc, góp thêm hàng tháng, chu kỳ ghép lãi và quy tắc 72.',
-      keywords: ['tinh lai kep', 'cong cu tinh lai kep', 'quy tac 72', '복리계산기'],
+      keywords: ['tinh lai kep', 'cong cu tinh lai kep', 'quy tac 72'],
       faqQuestion: 'Công thức tính lãi kép theo ngày, tháng và năm hoạt động như thế nào?',
     },
   },
@@ -3379,7 +3395,7 @@ const LOCALIZED_CALCULATORS: Record<NonEnglishLang, Record<string, LocalizedCalc
       metaDescription:
         '輸入初始本金與每月定期定額投入，立即試算日複利、月複利、季複利與年複利的未來總資產與逐年明細表。',
       tagline: '支援單筆與定期定額複利試算、72 法則倍增年數與年度明細表。',
-      keywords: ['複利計算機', '複利試算', '月複利計算', '72法則', '복리계산기'],
+      keywords: ['複利計算機', '複利試算', '月複利計算', '72法則'],
       faqQuestion: '日複利、月複利與年複利該如何計算？差別在哪裡？',
     },
   },
@@ -3398,30 +3414,61 @@ export function getLocalizedCalculator(
     return calc;
   }
 
-  const localizedDirectAnswer =
-    localized.directAnswer ?? `${localized.metaDescription} ${localized.tagline}`;
+  const t = useTranslations(lang);
+  const prose = LOCALE_PROSE[lang];
+  const categoryLabel = t(`cat.${calc.category}`);
+  const formulaExpression = localized.formulaExpression ?? calc.formulaExpression;
 
-  const localizedFaqs: CalculatorFaq[] = localized.preserveBaseFaqs
+  const localizedDirectAnswer =
+    localized.directAnswer ??
+    prose.buildDirectAnswer(localized.name, localized.h1, localized.tagline, formulaExpression);
+
+  const primaryFaqQuestion =
+    localized.faqQuestion ??
+    LOCALIZED_FAQ_QUESTIONS[lang]?.[calc.slug] ??
+    calc.faqs[0]?.question ??
+    localized.h1;
+
+  const localizedFaqs: CalculatorFaq[] = localized.faqs
+    ? localized.faqs
+    : localized.preserveBaseFaqs
     ? calc.faqs
-    : calc.faqs.map((faq, idx) => {
-        if (idx === 0) {
-          return {
-            question: localized.faqQuestion ?? faq.question,
-            answer: localizedDirectAnswer,
-          };
-        }
-        return faq;
-      });
+    : [
+        {
+          question: primaryFaqQuestion,
+          answer: prose.buildPrimaryFaqAnswer(
+            localized.name,
+            categoryLabel,
+            formulaExpression,
+            localized.formulaNotes
+          ),
+        },
+        ...prose.buildSecondaryFaqs(localized.name, categoryLabel),
+      ];
+
+  const localizedVariants = calc.variants?.map((variant) => ({
+    ...variant,
+    label: localizeVariantLabel(variant.slug, variant.label, lang),
+  }));
 
   return {
     ...calc,
     name: localized.name,
+    shortName: localized.shortName ?? calc.shortName,
     h1: localized.h1,
     metaTitle: localized.metaTitle,
     metaDescription: localized.metaDescription,
     tagline: localized.tagline,
-    keywords: [...localized.keywords, ...calc.keywords],
+    keywords: localized.keywords,
     directAnswer: localizedDirectAnswer,
+    formulaTitle: localized.formulaTitle ?? prose.formulaHeading(localized.name),
+    formulaExpression,
+    formulaNotes: localized.formulaNotes ?? calc.formulaNotes,
+    workedExample: localized.workedExample ?? calc.workedExample,
+    tableTitle: localized.tableTitle ?? prose.tableHeading(localized.name),
+    tableHeaders: localized.tableHeaders ?? calc.tableHeaders,
+    tableRows: localized.tableRows ?? calc.tableRows,
     faqs: localizedFaqs,
+    variants: localizedVariants,
   };
 }

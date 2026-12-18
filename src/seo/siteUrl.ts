@@ -28,12 +28,14 @@ export function getSiteBaseUrl(): string {
 
 export function normalizeCanonicalPath(path: string): string {
   if (!path || path === '/') return '/';
-  const withLeadingSlash = path.startsWith('/') ? path : `/${path}`;
-  return withLeadingSlash.replace(/\/+$/, '') || '/';
+  const [pathOnly] = path.split('#')[0].split('?');
+  const withLeadingSlash = pathOnly.startsWith('/') ? pathOnly : `/${pathOnly}`;
+  const trimmed = withLeadingSlash.replace(/\/+$/, '');
+  return trimmed ? `${trimmed}/` : '/';
 }
 
 export function getCanonicalUrl(path: string, baseUrl = getSiteBaseUrl()): string {
   const cleanBase = normalizeBaseUrl(baseUrl) || DEFAULT_SITE_URL;
   const cleanPath = normalizeCanonicalPath(path);
-  return cleanPath === '/' ? `${cleanBase}/` : `${cleanBase}${cleanPath}`;
+  return `${cleanBase}${cleanPath}`;
 }

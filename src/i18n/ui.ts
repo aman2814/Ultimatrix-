@@ -98,7 +98,7 @@ export const ui = {
     'hub.title': 'Ultimatrix Calculator',
     'hub.subtitle':
       'Select a category on the Omnitrix dial or search by formula to launch any calculator in zero-clutter focus mode.',
-    'hub.searchPlaceholder': 'Search BMI, 복리계산기, Height, Dog Due Date, HDFC EMI, Casio, GPA...',
+    'hub.searchPlaceholder': 'Search BMI, Compound Interest, Height, Dog Due Date, HDFC EMI, Casio, GPA...',
     'hub.clearSearch': 'Clear search query',
     'hub.noResults': 'No calculators matched your search.',
     'hub.showAll': 'Show All Calculators',

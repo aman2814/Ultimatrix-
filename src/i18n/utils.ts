@@ -25,6 +25,19 @@ export function isRtlLang(lang: Lang): boolean {
   return lang === 'ar';
 }
 
+export function withTrailingSlash(path: string): string {
+  if (!path || path === '/') return '/';
+  const [pathAndQuery, rawHash] = path.split('#');
+  const [rawPath, rawQuery] = pathAndQuery.split('?');
+  const cleaned = (rawPath || '/').replace(/\/+$/, '');
+  const withLeading = cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
+  const isFileAsset = /\.[a-z0-9]{2,6}$/i.test(withLeading);
+  const normalizedPath = cleaned ? (isFileAsset ? withLeading : `${withLeading}/`) : '/';
+  const querySuffix = rawQuery ? `?${rawQuery}` : '';
+  const hashSuffix = rawHash ? `#${rawHash}` : '';
+  return `${normalizedPath}${querySuffix}${hashSuffix}`;
+}
+
 export function getLangFromPathname(pathname: string): Lang {
   const clean = pathname.split('?')[0].split('#')[0];
   const [, firstSegment] = clean.split('/');
@@ -66,10 +79,11 @@ export function useTranslatedPath(lang: Lang) {
     const hashSuffix = rawHashPart ? `#${rawHashPart}` : '';
 
     if (!showDefaultLang && targetLang === defaultLang) {
-      return `${basePath}${hashSuffix}`;
+      const normalizedBase = basePath === '/' ? '/' : `${basePath}/`;
+      return `${normalizedBase}${hashSuffix}`;
     }
 
-    const localizedPath = basePath === '/' ? `/${targetLang}` : `/${targetLang}${basePath}`;
+    const localizedPath = basePath === '/' ? `/${targetLang}/` : `/${targetLang}${basePath}/`;
     return `${localizedPath}${hashSuffix}`;
   };
 }

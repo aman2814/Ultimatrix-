@@ -7,6 +7,7 @@ import {
   isSupportedLang,
   stripLangPrefix,
   useTranslatedPath,
+  withTrailingSlash,
 } from '../../i18n/utils';
 
 interface RouterContextValue {
@@ -24,14 +25,16 @@ const RouterContext = createContext<RouterContextValue>({
   lang: defaultLang,
   hash: '',
   navigate: () => {},
-  translatePath: (p) => p,
+  translatePath: (p) => withTrailingSlash(p),
 });
 
-function normalizePathname(raw: string): string {
+export function normalizePathname(raw: string): string {
   if (!raw || raw === '/') return '/';
   const [pathOnly] = raw.split('#');
-  const cleaned = pathOnly.replace(/\/+$/, '');
-  return cleaned || '/';
+  const [cleanPath] = pathOnly.split('?');
+  const withLeading = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
+  const trimmed = withLeading.replace(/\/+$/, '');
+  return trimmed ? `${trimmed}/` : '/';
 }
 
 function hasExplicitLangPrefix(path: string): boolean {
@@ -81,7 +84,9 @@ export function RouterProvider({
   const navigate = (to: string, options?: { preserveLocale?: boolean }) => {
     const preserveLocale = options?.preserveLocale ?? true;
     const resolvedTarget =
-      preserveLocale && !hasExplicitLangPrefix(to) ? translatePath(to, lang) : to;
+      preserveLocale && !hasExplicitLangPrefix(to)
+        ? translatePath(to, lang)
+        : withTrailingSlash(to);
 
     const [targetPathRaw, targetHashRaw] = resolvedTarget.split('#');
     const nextPath = normalizePathname(targetPathRaw || '/');
@@ -129,6 +134,8 @@ export function Link({ href, preserveLocale = true, onClick, children, ...rest }
   const resolvedHref =
     !isExternal && preserveLocale && !hasExplicitLangPrefix(href)
       ? translatePath(href, lang)
+      : !isExternal
+      ? withTrailingSlash(href)
       : href;
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {

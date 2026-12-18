@@ -290,25 +290,25 @@ export function CalculatorShell({ calculator, children }: CalculatorShellProps) 
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
               <Link
-                href="/about"
+                href="/about/"
                 className="inline-flex min-h-[44px] md:min-h-0 items-center font-medium text-slate-800 hover:text-[#15803d] transition-colors"
               >
                 {t('nav.about')}
               </Link>
               <Link
-                href="/privacy-policy"
+                href="/privacy-policy/"
                 className="inline-flex min-h-[44px] md:min-h-0 items-center font-medium text-slate-800 hover:text-[#15803d] transition-colors"
               >
                 {t('nav.privacy')}
               </Link>
               <Link
-                href="/terms-and-conditions"
+                href="/terms-and-conditions/"
                 className="inline-flex min-h-[44px] md:min-h-0 items-center font-medium text-slate-800 hover:text-[#15803d] transition-colors"
               >
                 {t('nav.terms')}
               </Link>
               <Link
-                href="/contact"
+                href="/contact/"
                 className="inline-flex min-h-[44px] md:min-h-0 items-center font-medium text-slate-800 hover:text-[#15803d] transition-colors"
               >
                 {t('nav.contact')}
