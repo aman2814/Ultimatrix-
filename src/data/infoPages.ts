@@ -26,7 +26,7 @@ const EN_INFO_PAGES: Record<InfoPageSlug, InfoPageContent> = {
     schemaType: 'AboutPage',
     metaTitle: 'About Us – Ultimatrix Calculator',
     metaDescription:
-      'Learn about Ultimatrix Calculator, created by Aman Gutpta ("Call me azmath"), delivering fast, zero-clutter calculators with transparent formulas across 14 languages.',
+      'Learn about Ultimatrix Calculator, created by Aman Gupta ("Call me azamath"), delivering fast, zero-clutter calculators with transparent formulas across 14 languages.',
     h1: 'About Ultimatrix Calculator',
     subtitle:
       'Precision calculation instruments engineered for instant answers, transparent math formulas, and zero visual clutter.',
@@ -42,11 +42,11 @@ const EN_INFO_PAGES: Record<InfoPageSlug, InfoPageContent> = {
       {
         heading: 'Who Runs Ultimatrix Calculator',
         paragraphs: [
-          'Ultimatrix Calculator is independently created and maintained by Aman Gutpta (known online as "Call me azmath").',
+          'Ultimatrix Calculator is independently created and maintained by Aman Gupta (known online as "Call me azamath").',
           'Whether you are checking pediatric BMI percentiles, estimating loan EMIs, converting CGPA to percentage, or using a scientific keypad on mobile, our goal is accuracy, speed, and accessibility across all 14 supported languages.',
         ],
         bullets: [
-          'Creator & Maintainer: Aman Gutpta ("Call me azmath")',
+          'Creator & Maintainer: Aman Gupta ("Call me azamath")',
           'Direct Contact: amangu2814@gmail.com',
           'Official Domain: https://ultimatrixcalculator.com',
         ],
@@ -94,7 +94,7 @@ const EN_INFO_PAGES: Record<InfoPageSlug, InfoPageContent> = {
         heading: '4. Children’s Privacy & Your Rights',
         paragraphs: [
           'We do not knowingly collect personal information from children under 13. Depending on your jurisdiction (such as GDPR or CCPA), you may request clarification or deletion of any direct email correspondence you have sent us.',
-          'For privacy questions, please contact Aman Gutpta ("Call me azmath") at amangu2814@gmail.com.',
+          'For privacy questions, please contact Aman Gupta ("Call me azamath") at amangu2814@gmail.com.',
         ],
       },
     ],
@@ -137,7 +137,7 @@ const EN_INFO_PAGES: Record<InfoPageSlug, InfoPageContent> = {
         heading: '4. Limitation of Liability & Contact',
         paragraphs: [
           'Ultimatrix Calculator is provided "as is" without warranties of any kind. We are not liable for any direct or indirect damages arising from reliance on calculated outputs.',
-          'Questions about these Terms and Conditions may be sent to Aman Gutpta ("Call me azmath") at amangu2814@gmail.com.',
+          'Questions about these Terms and Conditions may be sent to Aman Gupta ("Call me azamath") at amangu2814@gmail.com.',
         ],
       },
     ],
@@ -147,7 +147,7 @@ const EN_INFO_PAGES: Record<InfoPageSlug, InfoPageContent> = {
     schemaType: 'ContactPage',
     metaTitle: 'Contact Us – Ultimatrix Calculator',
     metaDescription:
-      'Contact Ultimatrix Calculator creator Aman Gutpta ("Call me azmath") at amangu2814@gmail.com for feedback, bug reports, formula suggestions, or partnerships.',
+      'Contact Ultimatrix Calculator creator Aman Gupta ("Call me azamath") at amangu2814@gmail.com for feedback, bug reports, formula suggestions, or partnerships.',
     h1: 'Contact Us',
     subtitle:
       'Have a calculator suggestion, found an edge case in a formula, or want to reach the creator directly? Get in touch anytime.',
@@ -157,11 +157,11 @@ const EN_INFO_PAGES: Record<InfoPageSlug, InfoPageContent> = {
       {
         heading: 'Direct Contact Details',
         paragraphs: [
-          'Ultimatrix Calculator is operated by Aman Gutpta ("Call me azmath"). The fastest way to reach us for support, formula corrections, translation feedback, or general inquiries is by email.',
+          'Ultimatrix Calculator is operated by Aman Gupta ("Call me azamath"). The fastest way to reach us for support, formula corrections, translation feedback, or general inquiries is by email.',
         ],
         bullets: [
-          'Name: Aman Gutpta',
-          'Handle / Alias: "Call me azmath"',
+          'Name: Aman Gupta',
+          'Handle / Alias: "Call me azamath"',
           'Email: amangu2814@gmail.com',
           'Website: https://ultimatrixcalculator.com',
         ],
@@ -199,7 +199,7 @@ const TRANSLATED_TITLES: Partial<
     '/about': {
       metaTitle: 'Sobre Nosotros – Ultimatrix Calculator',
       metaDescription:
-        'Conoce Ultimatrix Calculator, creado por Aman Gutpta ("Call me azmath"), con calculadoras rápidas y fórmulas claras en 14 idiomas.',
+        'Conoce Ultimatrix Calculator, creado por Aman Gupta ("Call me azamath"), con calculadoras rápidas y fórmulas claras en 14 idiomas.',
       h1: 'Sobre Ultimatrix Calculator',
       subtitle:
         'Instrumentos de cálculo de precisión diseñados para respuestas instantáneas, fórmulas transparentes y cero distracciones.',
@@ -222,17 +222,17 @@ const TRANSLATED_TITLES: Partial<
     '/contact': {
       metaTitle: 'Contáctanos – Ultimatrix Calculator',
       metaDescription:
-        'Contacta a Aman Gutpta ("Call me azmath") en amangu2814@gmail.com para soporte, sugerencias o reportes de Ultimatrix Calculator.',
+        'Contacta a Aman Gupta ("Call me azamath") en amangu2814@gmail.com para soporte, sugerencias o reportes de Ultimatrix Calculator.',
       h1: 'Contáctanos',
       subtitle:
-        '¿Tienes sugerencias o comentarios? Escribe directamente a Aman Gutpta ("Call me azmath") en amangu2814@gmail.com.',
+        '¿Tienes sugerencias o comentarios? Escribe directamente a Aman Gupta ("Call me azamath") en amangu2814@gmail.com.',
     },
   },
   ja: {
     '/about': {
       metaTitle: '運営者情報 – Ultimatrix Calculator',
       metaDescription:
-        'Aman Gutpta（"Call me azmath"）が運営する多言語オンライン計算スイート Ultimatrix Calculator の概要。',
+        'Aman Gupta（"Call me azamath"）が運営する多言語オンライン計算スイート Ultimatrix Calculator の概要。',
       h1: 'Ultimatrix Calculator について',
       subtitle: '計算式と解説付きで、高速・高精度な計算をすぐに行えるオンラインツール集です。',
     },
@@ -251,17 +251,17 @@ const TRANSLATED_TITLES: Partial<
     '/contact': {
       metaTitle: 'お問い合わせ – Ultimatrix Calculator',
       metaDescription:
-        '運営者 Aman Gutpta（"Call me azmath" / amangu2814@gmail.com）へのお問い合わせページ。',
+        '運営者 Aman Gupta（"Call me azamath" / amangu2814@gmail.com）へのお問い合わせページ。',
       h1: 'お問い合わせ',
       subtitle:
-        'ご要望や不具合のご報告は Aman Gutpta（"Call me azmath"）宛に amangu2814@gmail.com までお送りください。',
+        'ご要望や不具合のご報告は Aman Gupta（"Call me azamath"）宛に amangu2814@gmail.com までお送りください。',
     },
   },
   fr: {
     '/about': {
       metaTitle: 'À Propos – Ultimatrix Calculator',
       metaDescription:
-        'Découvrez Ultimatrix Calculator, créé par Aman Gutpta ("Call me azmath"), des calculatrices rapides avec formules détaillées.',
+        'Découvrez Ultimatrix Calculator, créé par Aman Gupta ("Call me azamath"), des calculatrices rapides avec formules détaillées.',
       h1: 'À Propos d’Ultimatrix Calculator',
       subtitle: 'Des outils de calcul de précision conçus pour la rapidité, la clarté des formules et zéro encombrement.',
     },
@@ -280,16 +280,16 @@ const TRANSLATED_TITLES: Partial<
     '/contact': {
       metaTitle: 'Nous Contacter – Ultimatrix Calculator',
       metaDescription:
-        'Contactez Aman Gutpta ("Call me azmath") à amangu2814@gmail.com pour toute question sur Ultimatrix Calculator.',
+        'Contactez Aman Gupta ("Call me azamath") à amangu2814@gmail.com pour toute question sur Ultimatrix Calculator.',
       h1: 'Nous Contacter',
-      subtitle: 'Écrivez directement à Aman Gutpta ("Call me azmath") à amangu2814@gmail.com.',
+      subtitle: 'Écrivez directement à Aman Gupta ("Call me azamath") à amangu2814@gmail.com.',
     },
   },
   de: {
     '/about': {
       metaTitle: 'Über Uns – Ultimatrix Calculator',
       metaDescription:
-        'Erfahren Sie mehr über Ultimatrix Calculator von Aman Gutpta ("Call me azmath").',
+        'Erfahren Sie mehr über Ultimatrix Calculator von Aman Gupta ("Call me azamath").',
       h1: 'Über Ultimatrix Calculator',
       subtitle: 'Präzise Online-Rechner mit transparenten Formeln und sofortigen Ergebnissen.',
     },
@@ -308,16 +308,16 @@ const TRANSLATED_TITLES: Partial<
     '/contact': {
       metaTitle: 'Kontakt – Ultimatrix Calculator',
       metaDescription:
-        'Kontaktieren Sie Aman Gutpta ("Call me azmath") unter amangu2814@gmail.com.',
+        'Kontaktieren Sie Aman Gupta ("Call me azamath") unter amangu2814@gmail.com.',
       h1: 'Kontakt',
-      subtitle: 'Kontaktieren Sie Aman Gutpta ("Call me azmath") direkt per E-Mail an amangu2814@gmail.com.',
+      subtitle: 'Kontaktieren Sie Aman Gupta ("Call me azamath") direkt per E-Mail an amangu2814@gmail.com.',
     },
   },
   pt: {
     '/about': {
       metaTitle: 'Sobre Nós – Ultimatrix Calculator',
       metaDescription:
-        'Conheça a Ultimatrix Calculator, criada por Aman Gutpta ("Call me azmath").',
+        'Conheça a Ultimatrix Calculator, criada por Aman Gupta ("Call me azamath").',
       h1: 'Sobre a Ultimatrix Calculator',
       subtitle: 'Ferramentas de cálculo de precisão com respostas instantâneas e fórmulas transparentes.',
     },
@@ -336,16 +336,16 @@ const TRANSLATED_TITLES: Partial<
     '/contact': {
       metaTitle: 'Fale Conosco – Ultimatrix Calculator',
       metaDescription:
-        'Entre em contato com Aman Gutpta ("Call me azmath") pelo e-mail amangu2814@gmail.com.',
+        'Entre em contato com Aman Gupta ("Call me azamath") pelo e-mail amangu2814@gmail.com.',
       h1: 'Fale Conosco',
-      subtitle: 'Envie dúvidas ou sugestões para Aman Gutpta ("Call me azmath") em amangu2814@gmail.com.',
+      subtitle: 'Envie dúvidas ou sugestões para Aman Gupta ("Call me azamath") em amangu2814@gmail.com.',
     },
   },
   ko: {
     '/about': {
       metaTitle: '소개 – Ultimatrix Calculator',
       metaDescription:
-        'Aman Gutpta("Call me azmath")가 만든 다국어 정밀 온라인 계산기 Ultimatrix Calculator 소개.',
+        'Aman Gupta("Call me azamath")가 만든 다국어 정밀 온라인 계산기 Ultimatrix Calculator 소개.',
       h1: 'Ultimatrix Calculator 소개',
       subtitle: '투명한 공식과 즉각적인 결과를 제공하는 정밀 계산기 플랫폼입니다.',
     },
@@ -364,16 +364,16 @@ const TRANSLATED_TITLES: Partial<
     '/contact': {
       metaTitle: '문의하기 – Ultimatrix Calculator',
       metaDescription:
-        '운영자 Aman Gutpta("Call me azmath", amangu2814@gmail.com) 문의 페이지.',
+        '운영자 Aman Gupta("Call me azamath", amangu2814@gmail.com) 문의 페이지.',
       h1: '문의하기',
-      subtitle: '피드백이나 오류 신고는 Aman Gutpta("Call me azmath")에게 amangu2814@gmail.com으로 보내주세요.',
+      subtitle: '피드백이나 오류 신고는 Aman Gupta("Call me azamath")에게 amangu2814@gmail.com으로 보내주세요.',
     },
   },
   it: {
     '/about': {
       metaTitle: 'Chi Siamo – Ultimatrix Calculator',
       metaDescription:
-        'Scopri Ultimatrix Calculator, creato da Aman Gutpta ("Call me azmath").',
+        'Scopri Ultimatrix Calculator, creato da Aman Gupta ("Call me azamath").',
       h1: 'Chi Siamo – Ultimatrix Calculator',
       subtitle: 'Strumenti di calcolo ad alta precisione con formule chiare e calcolo istantaneo.',
     },
@@ -392,16 +392,16 @@ const TRANSLATED_TITLES: Partial<
     '/contact': {
       metaTitle: 'Contattaci – Ultimatrix Calculator',
       metaDescription:
-        'Contatta Aman Gutpta ("Call me azmath") all’indirizzo amangu2814@gmail.com.',
+        'Contatta Aman Gupta ("Call me azamath") all’indirizzo amangu2814@gmail.com.',
       h1: 'Contattaci',
-      subtitle: 'Scrivi ad Aman Gutpta ("Call me azmath") all’indirizzo amangu2814@gmail.com.',
+      subtitle: 'Scrivi ad Aman Gupta ("Call me azamath") all’indirizzo amangu2814@gmail.com.',
     },
   },
   id: {
     '/about': {
       metaTitle: 'Tentang Kami – Ultimatrix Calculator',
       metaDescription:
-        'Kenali Ultimatrix Calculator, dibuat oleh Aman Gutpta ("Call me azmath"), kalkulator cepat dengan rumus transparan dalam 14 bahasa.',
+        'Kenali Ultimatrix Calculator, dibuat oleh Aman Gupta ("Call me azamath"), kalkulator cepat dengan rumus transparan dalam 14 bahasa.',
       h1: 'Tentang Ultimatrix Calculator',
       subtitle:
         'Instrumen perhitungan presisi yang dirancang untuk hasil instan, rumus matematika transparan, dan tampilan bebas gangguan.',
@@ -424,17 +424,17 @@ const TRANSLATED_TITLES: Partial<
     '/contact': {
       metaTitle: 'Hubungi Kami – Ultimatrix Calculator',
       metaDescription:
-        'Hubungi pembuat Ultimatrix Calculator Aman Gutpta ("Call me azmath") di amangu2814@gmail.com.',
+        'Hubungi pembuat Ultimatrix Calculator Aman Gupta ("Call me azamath") di amangu2814@gmail.com.',
       h1: 'Hubungi Kami',
       subtitle:
-        'Punya saran kalkulator atau menemukan kendala? Hubungi Aman Gutpta ("Call me azmath") melalui amangu2814@gmail.com.',
+        'Punya saran kalkulator atau menemukan kendala? Hubungi Aman Gupta ("Call me azamath") melalui amangu2814@gmail.com.',
     },
   },
   tr: {
     '/about': {
       metaTitle: 'Hakkımızda – Ultimatrix Calculator',
       metaDescription:
-        'Aman Gutpta ("Call me azmath") tarafından oluşturulan ve 14 dilde şeffaf formüller sunan Ultimatrix Calculator hakkında bilgi edinin.',
+        'Aman Gupta ("Call me azamath") tarafından oluşturulan ve 14 dilde şeffaf formüller sunan Ultimatrix Calculator hakkında bilgi edinin.',
       h1: 'Ultimatrix Calculator Hakkında',
       subtitle:
         'Anlık yanıtlar, anlaşılır matematiksel formüller ve sade bir deneyim için tasarlanmış hassas hesaplama araçları.',
@@ -457,17 +457,17 @@ const TRANSLATED_TITLES: Partial<
     '/contact': {
       metaTitle: 'İletişim – Ultimatrix Calculator',
       metaDescription:
-        'Geri bildirim veya destek için Aman Gutpta ("Call me azmath") ile amangu2814@gmail.com üzerinden iletişime geçin.',
+        'Geri bildirim veya destek için Aman Gupta ("Call me azamath") ile amangu2814@gmail.com üzerinden iletişime geçin.',
       h1: 'İletişim',
       subtitle:
-        'Öneri veya hata bildirimleriniz için Aman Gutpta ("Call me azmath") ile amangu2814@gmail.com adresinden iletişime geçebilirsiniz.',
+        'Öneri veya hata bildirimleriniz için Aman Gupta ("Call me azamath") ile amangu2814@gmail.com adresinden iletişime geçebilirsiniz.',
     },
   },
   ar: {
     '/about': {
       metaTitle: 'من نحن – Ultimatrix Calculator',
       metaDescription:
-        'تعرّف على Ultimatrix Calculator من تطوير Aman Gutpta ("Call me azmath") لتقديم حاسبات دقيقة ومعادلات واضحة بـ 14 لغة.',
+        'تعرّف على Ultimatrix Calculator من تطوير Aman Gupta ("Call me azamath") لتقديم حاسبات دقيقة ومعادلات واضحة بـ 14 لغة.',
       h1: 'حول Ultimatrix Calculator',
       subtitle:
         'أدوات حساب دقيقة مصممة لإعطاء نتائج فورية ومعادلات رياضية واضحة دون أي تشويش.',
@@ -490,17 +490,17 @@ const TRANSLATED_TITLES: Partial<
     '/contact': {
       metaTitle: 'اتصل بنا – Ultimatrix Calculator',
       metaDescription:
-        'تواصل مع مطوّر Ultimatrix Calculator أمان غوبتا ("Call me azmath") عبر amangu2814@gmail.com.',
+        'تواصل مع مطوّر Ultimatrix Calculator أمان غوبتا ("Call me azamath") عبر amangu2814@gmail.com.',
       h1: 'اتصل بنا',
       subtitle:
-        'هل لديك اقتراح لأداة جديدة أو ملاحظة؟ راسل Aman Gutpta ("Call me azmath") عبر amangu2814@gmail.com.',
+        'هل لديك اقتراح لأداة جديدة أو ملاحظة؟ راسل Aman Gupta ("Call me azamath") عبر amangu2814@gmail.com.',
     },
   },
   pl: {
     '/about': {
       metaTitle: 'O nas – Ultimatrix Calculator',
       metaDescription:
-        'Poznaj Ultimatrix Calculator autorstwa Amana Gutpty ("Call me azmath") — szybkie kalkulatory z przejrzystymi wzorami w 14 językach.',
+        'Poznaj Ultimatrix Calculator autorstwa Amana Gupty ("Call me azamath") — szybkie kalkulatory z przejrzystymi wzorami w 14 językach.',
       h1: 'O Ultimatrix Calculator',
       subtitle:
         'Precyzyjne narzędzia obliczeniowe stworzone z myślą o natychmiastowych wynikach, jasnych wzorach i czystym interfejsie.',
@@ -523,17 +523,17 @@ const TRANSLATED_TITLES: Partial<
     '/contact': {
       metaTitle: 'Kontakt – Ultimatrix Calculator',
       metaDescription:
-        'Skontaktuj się z twórcą Ultimatrix Calculator Amanem Gutptą ("Call me azmath") pod adresem amangu2814@gmail.com.',
+        'Skontaktuj się z twórcą Ultimatrix Calculator Amanem Guptą ("Call me azamath") pod adresem amangu2814@gmail.com.',
       h1: 'Kontakt',
       subtitle:
-        'Masz sugestię lub chcesz zgłosić błąd? Napisz do Amana Gutpty ("Call me azmath") na amangu2814@gmail.com.',
+        'Masz sugestię lub chcesz zgłosić błąd? Napisz do Amana Gupty ("Call me azamath") na amangu2814@gmail.com.',
     },
   },
   vi: {
     '/about': {
       metaTitle: 'Giới thiệu – Ultimatrix Calculator',
       metaDescription:
-        'Tìm hiểu về Ultimatrix Calculator do Aman Gutpta ("Call me azmath") phát triển, cung cấp máy tính nhanh với công thức minh bạch bằng 14 ngôn ngữ.',
+        'Tìm hiểu về Ultimatrix Calculator do Aman Gupta ("Call me azamath") phát triển, cung cấp máy tính nhanh với công thức minh bạch bằng 14 ngôn ngữ.',
       h1: 'Giới thiệu Ultimatrix Calculator',
       subtitle:
         'Bộ công cụ tính toán chính xác được thiết kế cho kết quả tức thì, công thức rõ ràng và giao diện tối giản.',
@@ -556,17 +556,17 @@ const TRANSLATED_TITLES: Partial<
     '/contact': {
       metaTitle: 'Liên hệ – Ultimatrix Calculator',
       metaDescription:
-        'Liên hệ tác giả Ultimatrix Calculator Aman Gutpta ("Call me azmath") qua email amangu2814@gmail.com.',
+        'Liên hệ tác giả Ultimatrix Calculator Aman Gupta ("Call me azamath") qua email amangu2814@gmail.com.',
       h1: 'Liên hệ',
       subtitle:
-        'Bạn có góp ý tính năng hoặc báo lỗi? Hãy liên hệ Aman Gutpta ("Call me azmath") qua amangu2814@gmail.com.',
+        'Bạn có góp ý tính năng hoặc báo lỗi? Hãy liên hệ Aman Gupta ("Call me azamath") qua amangu2814@gmail.com.',
     },
   },
   'zh-tw': {
     '/about': {
       metaTitle: '關於我們 – Ultimatrix Calculator',
       metaDescription:
-        '認識由 Aman Gutpta（"Call me azmath"）打造的 Ultimatrix Calculator，支援 14 種語言的即時精準線上計算工具。',
+        '認識由 Aman Gupta（"Call me azamath"）打造的 Ultimatrix Calculator，支援 14 種語言的即時精準線上計算工具。',
       h1: '關於 Ultimatrix Calculator',
       subtitle: '專為即時解答、透明數學公式與零干擾操作體驗而設計的精密計算平台。',
     },
@@ -587,10 +587,10 @@ const TRANSLATED_TITLES: Partial<
     '/contact': {
       metaTitle: '聯絡我們 – Ultimatrix Calculator',
       metaDescription:
-        '透過 amangu2814@gmail.com 聯絡 Ultimatrix Calculator 創辦人 Aman Gutpta（"Call me azmath"）。',
+        '透過 amangu2814@gmail.com 聯絡 Ultimatrix Calculator 創辦人 Aman Gupta（"Call me azamath"）。',
       h1: '聯絡我們',
       subtitle:
-        '有任何功能建議、公式回饋或問題回報？歡迎直接致信 Aman Gutpta（"Call me azmath"）：amangu2814@gmail.com。',
+        '有任何功能建議、公式回饋或問題回報？歡迎直接致信 Aman Gupta（"Call me azamath"）：amangu2814@gmail.com。',
     },
   },
 };

@@ -133,10 +133,10 @@ export function InfoPageView({ slug }: InfoPageViewProps) {
                     Creator &amp; Maintainer
                   </p>
                   <h2 className="mt-0.5 font-display text-lg font-bold text-slate-900">
-                    Aman Gutpta
+                    Aman Gupta
                   </h2>
                   <p className="text-sm text-slate-700">
-                    Known as <span className="font-semibold text-slate-900">&ldquo;Call me azmath&rdquo;</span>
+                    <span className="font-semibold text-slate-900">&ldquo;Call me azamath&rdquo;</span>
                   </p>
                   <a
                     href="mailto:amangu2814@gmail.com"
