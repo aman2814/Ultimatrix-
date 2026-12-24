@@ -8,7 +8,7 @@ import {
 } from '../../data/calculators';
 import { getLocalizedCalculator } from '../../i18n/calculators';
 import { languages, SUPPORTED_LANGS } from '../../i18n/ui';
-import { getHreflang, useTranslations } from '../../i18n/utils';
+import { getHreflang, useTranslations, withTrailingSlash } from '../../i18n/utils';
 import { SeoSchema } from '../seo/SeoSchema';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { DialCategory, OmnitrixDial } from './OmnitrixDial';
@@ -92,7 +92,7 @@ export function HomeHub() {
           </Link>
 
           <nav
-            aria-label="Calculator categories"
+            aria-label={t('aria.categories')}
             className="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600"
           >
             {CALCULATOR_CATEGORIES.map((cat) => (
@@ -207,7 +207,7 @@ export function HomeHub() {
                       return (
                         <Link
                           key={calc.slug}
-                          href={calc.slug}
+                          href={withTrailingSlash(calc.slug)}
                           className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition-all duration-150 hover:border-[#16a34a] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16a34a]"
                         >
                           <div>
@@ -312,7 +312,7 @@ export function HomeHub() {
                 href="/compound-interest-calculator/"
                 className="inline-flex min-h-[44px] md:min-h-0 items-center hover:text-slate-900 transition-colors"
               >
-                {lang === 'ko' ? '복리계산기' : 'Compound'}
+                {t('nav.compound')}
               </Link>
               <Link
                 href="/scientific-calculator/"

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowLeft, Check, ChevronRight, Copy, Mail, ShieldCheck, User } from 'lucide-react';
 import { getInfoPageContent, InfoPageSlug } from '../../data/infoPages';
 import { languages, SUPPORTED_LANGS } from '../../i18n/ui';
-import { getHreflang, useTranslations } from '../../i18n/utils';
+import { getHreflang, useTranslations, withTrailingSlash } from '../../i18n/utils';
 import { SeoSchema } from '../seo/SeoSchema';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Link, useRoute } from './Router';
@@ -62,7 +62,7 @@ export function InfoPageView({ slug }: InfoPageViewProps) {
             </Link>
 
             <nav
-              aria-label="Breadcrumb"
+              aria-label={t('aria.breadcrumb')}
               className="hidden lg:flex min-w-0 items-center gap-1.5 text-xs text-slate-500"
             >
               <Link href="/" className="hover:text-slate-900 transition-colors whitespace-nowrap">
@@ -90,7 +90,7 @@ export function InfoPageView({ slug }: InfoPageViewProps) {
             return (
               <Link
                 key={item.slug}
-                href={item.slug}
+                href={withTrailingSlash(item.slug)}
                 className={`inline-flex min-h-[44px] md:min-h-0 items-center rounded-lg px-3 py-2 md:py-1.5 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
                     ? 'bg-[#16a34a] text-white font-semibold shadow-xs'
@@ -120,7 +120,7 @@ export function InfoPageView({ slug }: InfoPageViewProps) {
         {/* Creator / Contact Card when applicable */}
         {page.showCreatorCard && (
           <section
-            aria-label="Creator and Contact Information"
+            aria-label={t('info.creatorCardAria')}
             className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 sm:p-6 shadow-xs"
           >
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -130,7 +130,7 @@ export function InfoPageView({ slug }: InfoPageViewProps) {
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#15803d]">
-                    Creator &amp; Maintainer
+                    {t('info.creatorRole')}
                   </p>
                   <h2 className="mt-0.5 font-display text-lg font-bold text-slate-900">
                     Aman Gupta
@@ -155,7 +155,7 @@ export function InfoPageView({ slug }: InfoPageViewProps) {
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#16a34a] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#15803d]"
                   >
                     <Mail className="h-4 w-4" />
-                    <span>Email Us</span>
+                    <span>{t('info.emailUs')}</span>
                   </a>
                   <button
                     type="button"
@@ -165,12 +165,12 @@ export function InfoPageView({ slug }: InfoPageViewProps) {
                     {copiedEmail ? (
                       <>
                         <Check className="h-4 w-4 text-[#15803d]" />
-                        <span className="text-[#15803d]">Copied</span>
+                        <span className="text-[#15803d]">{t('info.copied')}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="h-4 w-4" />
-                        <span>Copy Email</span>
+                        <span>{t('info.copyEmail')}</span>
                       </>
                     )}
                   </button>

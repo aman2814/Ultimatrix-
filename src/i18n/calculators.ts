@@ -3451,10 +3451,27 @@ export function getLocalizedCalculator(
     label: localizeVariantLabel(variant.slug, variant.label, lang),
   }));
 
+  const localizedFormulaNotes =
+    localized.formulaNotes && localized.formulaNotes !== calc.formulaNotes
+      ? localized.formulaNotes
+      : '';
+  const localizedWorkedExample =
+    localized.workedExample && localized.workedExample !== calc.workedExample
+      ? localized.workedExample
+      : '';
+  const hasLocalizedTableHeaders =
+    Array.isArray(localized.tableHeaders) &&
+    localized.tableHeaders.length > 0 &&
+    JSON.stringify(localized.tableHeaders) !== JSON.stringify(calc.tableHeaders);
+  const hasLocalizedTableRows =
+    Array.isArray(localized.tableRows) &&
+    localized.tableRows.length > 0 &&
+    JSON.stringify(localized.tableRows) !== JSON.stringify(calc.tableRows);
+
   return {
     ...calc,
     name: localized.name,
-    shortName: localized.shortName ?? calc.shortName,
+    shortName: localized.shortName ?? localized.name,
     h1: localized.h1,
     metaTitle: localized.metaTitle,
     metaDescription: localized.metaDescription,
@@ -3463,11 +3480,11 @@ export function getLocalizedCalculator(
     directAnswer: localizedDirectAnswer,
     formulaTitle: localized.formulaTitle ?? prose.formulaHeading(localized.name),
     formulaExpression,
-    formulaNotes: localized.formulaNotes ?? calc.formulaNotes,
-    workedExample: localized.workedExample ?? calc.workedExample,
+    formulaNotes: localizedFormulaNotes,
+    workedExample: localizedWorkedExample,
     tableTitle: localized.tableTitle ?? prose.tableHeading(localized.name),
-    tableHeaders: localized.tableHeaders ?? calc.tableHeaders,
-    tableRows: localized.tableRows ?? calc.tableRows,
+    tableHeaders: hasLocalizedTableHeaders && hasLocalizedTableRows ? localized.tableHeaders! : [],
+    tableRows: hasLocalizedTableHeaders && hasLocalizedTableRows ? localized.tableRows! : [],
     faqs: localizedFaqs,
     variants: localizedVariants,
   };

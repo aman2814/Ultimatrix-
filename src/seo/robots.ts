@@ -23,7 +23,7 @@ export function buildRobotsConfig(baseUrl = getSiteBaseUrl()): RobotsConfig {
       },
     ],
     sitemap: `${cleanBase}/sitemap.xml`,
-    host: cleanBase,
+    host: new URL(cleanBase).hostname,
   };
 }
 

@@ -1,6 +1,7 @@
 import { getCalculatorBySlug } from './data/calculators';
 import { isInfoPageSlug } from './data/infoPages';
 import { getLocalizedCalculator } from './i18n/calculators';
+import { Lang } from './i18n/ui';
 import { useTranslations } from './i18n/utils';
 import { RouterProvider, useRoute, Link } from './components/ui/Router';
 import { SeoSchema } from './components/seo/SeoSchema';
@@ -33,7 +34,7 @@ import { DiscountWithTaxCalculator } from './components/calculators/DiscountWith
 import { HeightCalculator } from './components/calculators/HeightCalculator';
 import { CompoundInterestCalculator } from './components/calculators/CompoundInterestCalculator';
 
-function renderCalculatorWidget(slug: string) {
+function renderCalculatorWidget(slug: string, lang: Lang) {
   switch (slug) {
     case '/bmi-calculator':
       return <BmiCalculator variant="general" />;
@@ -88,7 +89,7 @@ function renderCalculatorWidget(slug: string) {
     case '/gst-calculator':
       return <GstCalculator />;
     case '/compound-interest-calculator':
-      return <CompoundInterestCalculator />;
+      return <CompoundInterestCalculator key={lang} />;
     default:
       return null;
   }
@@ -111,7 +112,7 @@ function ActiveView() {
     const localizedCalculator = getLocalizedCalculator(calculator, lang);
     return (
       <CalculatorShell calculator={localizedCalculator}>
-        {renderCalculatorWidget(calculator.slug)}
+        {renderCalculatorWidget(calculator.slug, lang)}
       </CalculatorShell>
     );
   }

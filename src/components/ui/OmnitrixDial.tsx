@@ -68,7 +68,7 @@ export function OmnitrixDial({ selected, onSelect, counts }: OmnitrixDialProps) 
       className="flex flex-col items-center gap-6"
       onKeyDown={handleKeyDown}
       role="region"
-      aria-label="Category selector dial"
+      aria-label={t('aria.categoryDial')}
     >
       {/* Dial & Orbit Controls */}
       <div
@@ -80,7 +80,7 @@ export function OmnitrixDial({ selected, onSelect, counts }: OmnitrixDialProps) 
         <button
           type="button"
           onClick={() => rotateBy(-1)}
-          aria-label="Rotate dial left to previous category"
+          aria-label={t('aria.dialPrev')}
           className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-xs transition-colors duration-150 hover:border-[#16a34a] hover:text-[#15803d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16a34a]"
         >
           <ChevronLeft className="h-5 w-5" />
@@ -208,7 +208,7 @@ export function OmnitrixDial({ selected, onSelect, counts }: OmnitrixDialProps) 
           <button
             type="button"
             onClick={() => rotateBy(1)}
-            aria-label={`Active category: ${getOptionLabel(DIAL_OPTIONS[activeIndex].value)}`}
+            aria-label={`${t('aria.activeCategory')}: ${getOptionLabel(DIAL_OPTIONS[activeIndex].value)}`}
             className="absolute inset-8 z-10 rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16a34a]"
           />
         </div>
@@ -216,7 +216,7 @@ export function OmnitrixDial({ selected, onSelect, counts }: OmnitrixDialProps) 
         <button
           type="button"
           onClick={() => rotateBy(1)}
-          aria-label="Rotate dial right to next category"
+          aria-label={t('aria.dialNext')}
           className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-xs transition-colors duration-150 hover:border-[#16a34a] hover:text-[#15803d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16a34a]"
         >
           <ChevronRight className="h-5 w-5" />
@@ -227,7 +227,7 @@ export function OmnitrixDial({ selected, onSelect, counts }: OmnitrixDialProps) 
       <div
         className="flex flex-wrap items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100/80 p-1.5"
         role="tablist"
-        aria-label="Calculator categories"
+        aria-label={t('aria.categories')}
       >
         {DIAL_OPTIONS.map((opt) => {
           const isActive = opt.value === selected;

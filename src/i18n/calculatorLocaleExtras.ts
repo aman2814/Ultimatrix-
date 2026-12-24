@@ -306,8 +306,8 @@ export const LOCALE_PROSE: Record<NonEnglishLang, LocaleProseHelpers> = {
         answer: `はい。${name}（${categoryLabel}）の計算はすべてお使いの端末のブラウザ内で完結し、入力値が外部サーバーへ保存されることはありません。`,
       },
       {
-        question: `スマートフォンでの利用や結果のコピーに対応していますか？`,
-        answer: `はい。モバイル画面でも操作しやすいレイアウトになっており、「結果をコピー」ボタンから計算結果をそのままコピーできます。`,
+        question: `スマートフォンで${name}の利用や結果のコピーはできますか？`,
+        answer: `はい。${name}はモバイル画面でも操作しやすいレイアウトになっており、「結果をコピー」ボタンから計算結果をそのままコピーできます。`,
       },
     ],
   },
@@ -324,8 +324,8 @@ export const LOCALE_PROSE: Record<NonEnglishLang, LocaleProseHelpers> = {
         answer: `Oui. Tous les calculs de ${name} (${categoryLabel}) s'exécutent localement côté client dans votre navigateur, sans stockage sur serveur.`,
       },
       {
-        question: `Puis-je copier facilement le résultat sur mobile ou ordinateur ?`,
-        answer: `Oui. Chaque résultat peut être copié en un clic grâce au bouton dédié, sur smartphone comme sur ordinateur.`,
+        question: `Puis-je copier facilement le résultat de ${name} sur mobile ou ordinateur ?`,
+        answer: `Oui. Chaque résultat généré par ${name} peut être copié en un clic grâce au bouton dédié, sur smartphone comme sur ordinateur.`,
       },
     ],
   },

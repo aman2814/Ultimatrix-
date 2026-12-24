@@ -3,7 +3,7 @@ import { ArrowLeft, ChevronDown, ChevronRight } from 'lucide-react';
 import { CalculatorDefinition, getCalculatorBySlug } from '../../data/calculators';
 import { getLocalizedCalculator } from '../../i18n/calculators';
 import { languages, SUPPORTED_LANGS } from '../../i18n/ui';
-import { getHreflang, useTranslations } from '../../i18n/utils';
+import { getHreflang, useTranslations, withTrailingSlash } from '../../i18n/utils';
 import { SeoSchema } from '../seo/SeoSchema';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Link, useRoute } from './Router';
@@ -43,7 +43,7 @@ export function CalculatorShell({ calculator, children }: CalculatorShellProps) 
 
             {/* Clickable SEO Breadcrumbs */}
             <nav
-              aria-label="Breadcrumb"
+              aria-label={t('aria.breadcrumb')}
               className="hidden lg:flex min-w-0 items-center gap-1.5 text-xs text-slate-500"
             >
               <Link href="/" className="hover:text-slate-900 transition-colors whitespace-nowrap">
@@ -65,7 +65,7 @@ export function CalculatorShell({ calculator, children }: CalculatorShellProps) 
           <div className="flex items-center gap-2 shrink-0">
             {calculator.variants && calculator.variants.length > 0 && (
               <nav
-                aria-label="Related calculator variants"
+                aria-label={t('aria.relatedVariants')}
                 className="hidden sm:flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-100/80 p-1 shrink-0"
               >
                 {calculator.variants.map((variant) => {
@@ -73,7 +73,7 @@ export function CalculatorShell({ calculator, children }: CalculatorShellProps) 
                   return (
                     <Link
                       key={variant.slug}
-                      href={variant.slug}
+                      href={withTrailingSlash(variant.slug)}
                       className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
                         isActive
                           ? 'bg-[#16a34a] text-white font-semibold shadow-xs'
@@ -107,7 +107,7 @@ export function CalculatorShell({ calculator, children }: CalculatorShellProps) 
           </p>
           {calculator.variants && calculator.variants.length > 0 && (
             <nav
-              aria-label="Related calculator variants"
+              aria-label={t('aria.relatedVariants')}
               className="mt-4 flex sm:hidden flex-wrap items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100/80 p-1"
             >
               {calculator.variants.map((variant) => {
@@ -115,7 +115,7 @@ export function CalculatorShell({ calculator, children }: CalculatorShellProps) 
                 return (
                   <Link
                     key={variant.slug}
-                    href={variant.slug}
+                    href={withTrailingSlash(variant.slug)}
                     className={`inline-flex min-h-[40px] items-center rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 whitespace-nowrap ${
                       isActive
                         ? 'bg-[#16a34a] text-white font-semibold shadow-xs'
@@ -135,7 +135,7 @@ export function CalculatorShell({ calculator, children }: CalculatorShellProps) 
 
         {/* Knowledge Core SEO Section */}
         <section
-          aria-label="Knowledge Core"
+          aria-label={t('aria.knowledgeCore')}
           className="mt-12 space-y-8 border-t border-slate-200 pt-10"
         >
           <div className="grid gap-6 lg:grid-cols-12">
@@ -157,58 +157,64 @@ export function CalculatorShell({ calculator, children }: CalculatorShellProps) 
               <div className="mt-3 overflow-x-auto no-scrollbar rounded-lg border border-emerald-200 bg-emerald-50/70 px-4 py-3 font-mono text-xs sm:text-sm font-medium text-[#15803d] tabular-nums">
                 {calculator.formulaExpression}
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-slate-700">
-                {calculator.formulaNotes}
-              </p>
-              <div className="mt-4 border-t border-slate-200 pt-4">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  {t('shell.workedExample')}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-800 tabular-nums">
-                  {calculator.workedExample}
+              {calculator.formulaNotes.trim().length > 0 && (
+                <p className="mt-3 text-sm leading-relaxed text-slate-700">
+                  {calculator.formulaNotes}
                 </p>
-              </div>
+              )}
+              {calculator.workedExample.trim().length > 0 && (
+                <div className="mt-4 border-t border-slate-200 pt-4">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    {t('shell.workedExample')}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-800 tabular-nums">
+                    {calculator.workedExample}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
 
           {/* 3. Clean HTML Reference Table */}
-          <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs">
-            <h2 className="font-display text-lg font-bold text-slate-900">{calculator.tableTitle}</h2>
-            <div className="mt-4 overflow-x-auto no-scrollbar">
-              <table className="w-full border-collapse text-left text-sm">
-                <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-600">
-                    {calculator.tableHeaders.map((header) => (
-                      <th key={header} className="px-3 py-2.5 font-semibold">
-                        {header}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200">
-                  {calculator.tableRows.map((row, rIdx) => (
-                    <tr
-                      key={rIdx}
-                      className="transition-colors hover:bg-slate-50/80"
-                    >
-                      {row.map((cell, cIdx) => (
-                        <td
-                          key={cIdx}
-                          className={`px-3 py-2.5 tabular-nums ${
-                            cIdx === 0
-                              ? 'font-medium text-slate-900'
-                              : 'font-mono text-xs sm:text-sm text-slate-700'
-                          }`}
-                        >
-                          {cell}
-                        </td>
+          {calculator.tableHeaders.length > 0 && calculator.tableRows.length > 0 && (
+            <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs">
+              <h2 className="font-display text-lg font-bold text-slate-900">{calculator.tableTitle}</h2>
+              <div className="mt-4 overflow-x-auto no-scrollbar">
+                <table className="w-full border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-600">
+                      {calculator.tableHeaders.map((header) => (
+                        <th key={header} className="px-3 py-2.5 font-semibold">
+                          {header}
+                        </th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200">
+                    {calculator.tableRows.map((row, rIdx) => (
+                      <tr
+                        key={rIdx}
+                        className="transition-colors hover:bg-slate-50/80"
+                      >
+                        {row.map((cell, cIdx) => (
+                          <td
+                            key={cIdx}
+                            className={`px-3 py-2.5 tabular-nums ${
+                              cIdx === 0
+                                ? 'font-medium text-slate-900'
+                                : 'font-mono text-xs sm:text-sm text-slate-700'
+                            }`}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
+          )}
 
           {/* 4. Accessible FAQ Accordion */}
           <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs">
@@ -262,7 +268,7 @@ export function CalculatorShell({ calculator, children }: CalculatorShellProps) 
                 {relatedCalculators.map((rel) => (
                   <Link
                     key={rel.slug}
-                    href={rel.slug}
+                    href={withTrailingSlash(rel.slug)}
                     className="group rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition-all duration-150 hover:border-[#16a34a] hover:shadow-md"
                   >
                     <div className="text-xs text-slate-500">

@@ -5,10 +5,17 @@ export const SITE_LAST_MODIFIED = '2026-11-20T00:00:00.000Z';
 
 export function normalizeBaseUrl(raw?: string | null): string {
   if (!raw) return '';
-  const trimmed = raw.trim().replace(/\/+$/, '');
+  const trimmed = raw.trim();
   if (!trimmed || trimmed === 'MY_APP_URL') return '';
   if (!/^https?:\/\//i.test(trimmed)) return '';
-  return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    parsed.protocol = 'https:';
+    parsed.hostname = parsed.hostname.replace(/^www\./i, '');
+    return `https://${parsed.host}`;
+  } catch {
+    return '';
+  }
 }
 
 export function getSiteBaseUrl(): string {

@@ -306,7 +306,7 @@ const TRANSLATED_TITLES: Partial<
       subtitle: 'Hinweise und Nutzungsbedingungen für Ultimatrix Calculator.',
     },
     '/contact': {
-      metaTitle: 'Kontakt – Ultimatrix Calculator',
+      metaTitle: 'Kontakt & Support – Ultimatrix Calculator',
       metaDescription:
         'Kontaktieren Sie Aman Gupta ("Call me azamath") unter amangu2814@gmail.com.',
       h1: 'Kontakt',
@@ -490,7 +490,7 @@ const TRANSLATED_TITLES: Partial<
     '/contact': {
       metaTitle: 'اتصل بنا – Ultimatrix Calculator',
       metaDescription:
-        'تواصل مع مطوّر Ultimatrix Calculator أمان غوبتا ("Call me azamath") عبر amangu2814@gmail.com.',
+        'تواصل مع مطوّر Ultimatrix Calculator أمان غوبتا عبر amangu2814@gmail.com.',
       h1: 'اتصل بنا',
       subtitle:
         'هل لديك اقتراح لأداة جديدة أو ملاحظة؟ راسل Aman Gupta ("Call me azamath") عبر amangu2814@gmail.com.',
@@ -521,7 +521,7 @@ const TRANSLATED_TITLES: Partial<
       subtitle: 'Zasady korzystania z serwisu oraz informacje prawne dla Ultimatrix Calculator.',
     },
     '/contact': {
-      metaTitle: 'Kontakt – Ultimatrix Calculator',
+      metaTitle: 'Skontaktuj się – Ultimatrix Calculator',
       metaDescription:
         'Skontaktuj się z twórcą Ultimatrix Calculator Amanem Guptą ("Call me azamath") pod adresem amangu2814@gmail.com.',
       h1: 'Kontakt',

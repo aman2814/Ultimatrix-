@@ -135,7 +135,7 @@ export function resolveRouteMetadata({
           publisher: {
             '@type': 'Organization',
             name: 'Ultimatrix Calculator',
-            url: origin,
+            url: getCanonicalUrl('/', origin),
           },
         },
         {
